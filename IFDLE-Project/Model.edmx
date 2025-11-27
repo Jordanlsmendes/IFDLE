@@ -1,0 +1,408 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="DBIfdleModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Citacao">
+          <Key>
+            <PropertyRef Name="IdCitacao" />
+          </Key>
+          <Property Name="IdCitacao" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TextoCitacao" Type="varchar(max)" Nullable="false" />
+          <Property Name="FkDocenteCitacao" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Disciplina">
+          <Key>
+            <PropertyRef Name="IdDisciplina" />
+          </Key>
+          <Property Name="IdDisciplina" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NomeDisciplina" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="DicaEmoji" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Docente">
+          <Key>
+            <PropertyRef Name="IdDocente" />
+          </Key>
+          <Property Name="IdDocente" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NomeDocente" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Idade" Type="int" Nullable="false" />
+          <Property Name="Curso" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Genero" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="AnoIngresso" Type="int" Nullable="false" />
+          <Property Name="FkDisciplina" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Evento">
+          <Key>
+            <PropertyRef Name="IdEvento" />
+          </Key>
+          <Property Name="IdEvento" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FkDocente" Type="int" Nullable="false" />
+          <Property Name="FkLocal" Type="int" Nullable="false" />
+          <Property Name="FkDisciplina" Type="int" Nullable="false" />
+          <Property Name="FkCitacao" Type="int" Nullable="false" />
+          <Property Name="DiaAtual" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Local">
+          <Key>
+            <PropertyRef Name="IdLocal" />
+          </Key>
+          <Property Name="IdLocal" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TipoAmbiente" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="CursosFrequentantes" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="ImagemLocal" Type="nvarchar(max)" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Docente_Disciplina">
+          <End Role="Disciplina" Type="Self.Disciplina" Multiplicity="1" />
+          <End Role="Docente" Type="Self.Docente" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Disciplina">
+              <PropertyRef Name="IdDisciplina" />
+            </Principal>
+            <Dependent Role="Docente">
+              <PropertyRef Name="FkDisciplina" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Evento_Citacao">
+          <End Role="Citacao" Type="Self.Citacao" Multiplicity="1" />
+          <End Role="Evento" Type="Self.Evento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Citacao">
+              <PropertyRef Name="IdCitacao" />
+            </Principal>
+            <Dependent Role="Evento">
+              <PropertyRef Name="FkCitacao" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Evento_Disciplina">
+          <End Role="Disciplina" Type="Self.Disciplina" Multiplicity="1" />
+          <End Role="Evento" Type="Self.Evento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Disciplina">
+              <PropertyRef Name="IdDisciplina" />
+            </Principal>
+            <Dependent Role="Evento">
+              <PropertyRef Name="FkDisciplina" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Evento_Docente">
+          <End Role="Docente" Type="Self.Docente" Multiplicity="1" />
+          <End Role="Evento" Type="Self.Evento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Docente">
+              <PropertyRef Name="IdDocente" />
+            </Principal>
+            <Dependent Role="Evento">
+              <PropertyRef Name="FkDocente" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Evento_Local">
+          <End Role="Local" Type="Self.Local" Multiplicity="1" />
+          <End Role="Evento" Type="Self.Evento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Local">
+              <PropertyRef Name="IdLocal" />
+            </Principal>
+            <Dependent Role="Evento">
+              <PropertyRef Name="FkLocal" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKDocenteCitacao">
+          <End Role="Docente" Type="Self.Docente" Multiplicity="1" />
+          <End Role="Citacao" Type="Self.Citacao" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Docente">
+              <PropertyRef Name="IdDocente" />
+            </Principal>
+            <Dependent Role="Citacao">
+              <PropertyRef Name="FkDocenteCitacao" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="DBIfdleModelStoreContainer">
+          <EntitySet Name="Citacao" EntityType="Self.Citacao" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Disciplina" EntityType="Self.Disciplina" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Docente" EntityType="Self.Docente" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Evento" EntityType="Self.Evento" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Local" EntityType="Self.Local" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Docente_Disciplina" Association="Self.FK_Docente_Disciplina">
+            <End Role="Disciplina" EntitySet="Disciplina" />
+            <End Role="Docente" EntitySet="Docente" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Evento_Citacao" Association="Self.FK_Evento_Citacao">
+            <End Role="Citacao" EntitySet="Citacao" />
+            <End Role="Evento" EntitySet="Evento" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Evento_Disciplina" Association="Self.FK_Evento_Disciplina">
+            <End Role="Disciplina" EntitySet="Disciplina" />
+            <End Role="Evento" EntitySet="Evento" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Evento_Docente" Association="Self.FK_Evento_Docente">
+            <End Role="Docente" EntitySet="Docente" />
+            <End Role="Evento" EntitySet="Evento" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Evento_Local" Association="Self.FK_Evento_Local">
+            <End Role="Local" EntitySet="Local" />
+            <End Role="Evento" EntitySet="Evento" />
+          </AssociationSet>
+          <AssociationSet Name="FKDocenteCitacao" Association="Self.FKDocenteCitacao">
+            <End Role="Docente" EntitySet="Docente" />
+            <End Role="Citacao" EntitySet="Citacao" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="DBIfdleModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="DBIfdleEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Citacoes" EntityType="DBIfdleModel.Citacao" />
+          <EntitySet Name="Disciplinas" EntityType="DBIfdleModel.Disciplina" />
+          <EntitySet Name="Docentes" EntityType="DBIfdleModel.Docente" />
+          <EntitySet Name="Eventos" EntityType="DBIfdleModel.Evento" />
+          <EntitySet Name="Locais" EntityType="DBIfdleModel.Local" />
+          <AssociationSet Name="FK_Evento_Citacao" Association="DBIfdleModel.FK_Evento_Citacao">
+            <End Role="Citacao" EntitySet="Citacoes" />
+            <End Role="Evento" EntitySet="Eventos" />
+          </AssociationSet>
+          <AssociationSet Name="FKDocenteCitacao" Association="DBIfdleModel.FKDocenteCitacao">
+            <End Role="Docente" EntitySet="Docentes" />
+            <End Role="Citacao" EntitySet="Citacoes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Docente_Disciplina" Association="DBIfdleModel.FK_Docente_Disciplina">
+            <End Role="Disciplina" EntitySet="Disciplinas" />
+            <End Role="Docente" EntitySet="Docentes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Evento_Disciplina" Association="DBIfdleModel.FK_Evento_Disciplina">
+            <End Role="Disciplina" EntitySet="Disciplinas" />
+            <End Role="Evento" EntitySet="Eventos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Evento_Docente" Association="DBIfdleModel.FK_Evento_Docente">
+            <End Role="Docente" EntitySet="Docentes" />
+            <End Role="Evento" EntitySet="Eventos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Evento_Local" Association="DBIfdleModel.FK_Evento_Local">
+            <End Role="Local" EntitySet="Locais" />
+            <End Role="Evento" EntitySet="Eventos" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Citacao">
+          <Key>
+            <PropertyRef Name="IdCitacao" />
+          </Key>
+          <Property Name="IdCitacao" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TextoCitacao" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="FkDocenteCitacao" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Eventoes" Relationship="DBIfdleModel.FK_Evento_Citacao" FromRole="Citacao" ToRole="Evento" />
+          <NavigationProperty Name="Docente" Relationship="DBIfdleModel.FKDocenteCitacao" FromRole="Citacao" ToRole="Docente" />
+        </EntityType>
+        <EntityType Name="Disciplina">
+          <Key>
+            <PropertyRef Name="IdDisciplina" />
+          </Key>
+          <Property Name="IdDisciplina" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NomeDisciplina" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DicaEmoji" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Docentes" Relationship="DBIfdleModel.FK_Docente_Disciplina" FromRole="Disciplina" ToRole="Docente" />
+          <NavigationProperty Name="Eventoes" Relationship="DBIfdleModel.FK_Evento_Disciplina" FromRole="Disciplina" ToRole="Evento" />
+        </EntityType>
+        <EntityType Name="Docente">
+          <Key>
+            <PropertyRef Name="IdDocente" />
+          </Key>
+          <Property Name="IdDocente" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NomeDocente" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Idade" Type="Int32" Nullable="false" />
+          <Property Name="Curso" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Genero" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="AnoIngresso" Type="Int32" Nullable="false" />
+          <Property Name="FkDisciplina" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Citacaos" Relationship="DBIfdleModel.FKDocenteCitacao" FromRole="Docente" ToRole="Citacao" />
+          <NavigationProperty Name="Disciplina" Relationship="DBIfdleModel.FK_Docente_Disciplina" FromRole="Docente" ToRole="Disciplina" />
+          <NavigationProperty Name="Eventoes" Relationship="DBIfdleModel.FK_Evento_Docente" FromRole="Docente" ToRole="Evento" />
+        </EntityType>
+        <EntityType Name="Evento">
+          <Key>
+            <PropertyRef Name="IdEvento" />
+          </Key>
+          <Property Name="IdEvento" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FkDocente" Type="Int32" Nullable="false" />
+          <Property Name="FkLocal" Type="Int32" Nullable="false" />
+          <Property Name="FkDisciplina" Type="Int32" Nullable="false" />
+          <Property Name="FkCitacao" Type="Int32" Nullable="false" />
+          <Property Name="DiaAtual" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="Citacao" Relationship="DBIfdleModel.FK_Evento_Citacao" FromRole="Evento" ToRole="Citacao" />
+          <NavigationProperty Name="Disciplina" Relationship="DBIfdleModel.FK_Evento_Disciplina" FromRole="Evento" ToRole="Disciplina" />
+          <NavigationProperty Name="Docente" Relationship="DBIfdleModel.FK_Evento_Docente" FromRole="Evento" ToRole="Docente" />
+          <NavigationProperty Name="Local" Relationship="DBIfdleModel.FK_Evento_Local" FromRole="Evento" ToRole="Local" />
+        </EntityType>
+        <EntityType Name="Local">
+          <Key>
+            <PropertyRef Name="IdLocal" />
+          </Key>
+          <Property Name="IdLocal" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TipoAmbiente" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CursosFrequentantes" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ImagemLocal" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Eventoes" Relationship="DBIfdleModel.FK_Evento_Local" FromRole="Local" ToRole="Evento" />
+        </EntityType>
+        <Association Name="FK_Evento_Citacao">
+          <End Type="DBIfdleModel.Citacao" Role="Citacao" Multiplicity="1" />
+          <End Type="DBIfdleModel.Evento" Role="Evento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Citacao">
+              <PropertyRef Name="IdCitacao" />
+            </Principal>
+            <Dependent Role="Evento">
+              <PropertyRef Name="FkCitacao" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKDocenteCitacao">
+          <End Type="DBIfdleModel.Docente" Role="Docente" Multiplicity="1" />
+          <End Type="DBIfdleModel.Citacao" Role="Citacao" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Docente">
+              <PropertyRef Name="IdDocente" />
+            </Principal>
+            <Dependent Role="Citacao">
+              <PropertyRef Name="FkDocenteCitacao" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Docente_Disciplina">
+          <End Type="DBIfdleModel.Disciplina" Role="Disciplina" Multiplicity="1" />
+          <End Type="DBIfdleModel.Docente" Role="Docente" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Disciplina">
+              <PropertyRef Name="IdDisciplina" />
+            </Principal>
+            <Dependent Role="Docente">
+              <PropertyRef Name="FkDisciplina" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Evento_Disciplina">
+          <End Type="DBIfdleModel.Disciplina" Role="Disciplina" Multiplicity="1" />
+          <End Type="DBIfdleModel.Evento" Role="Evento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Disciplina">
+              <PropertyRef Name="IdDisciplina" />
+            </Principal>
+            <Dependent Role="Evento">
+              <PropertyRef Name="FkDisciplina" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Evento_Docente">
+          <End Type="DBIfdleModel.Docente" Role="Docente" Multiplicity="1" />
+          <End Type="DBIfdleModel.Evento" Role="Evento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Docente">
+              <PropertyRef Name="IdDocente" />
+            </Principal>
+            <Dependent Role="Evento">
+              <PropertyRef Name="FkDocente" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Evento_Local">
+          <End Type="DBIfdleModel.Local" Role="Local" Multiplicity="1" />
+          <End Type="DBIfdleModel.Evento" Role="Evento" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Local">
+              <PropertyRef Name="IdLocal" />
+            </Principal>
+            <Dependent Role="Evento">
+              <PropertyRef Name="FkLocal" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="DBIfdleModelStoreContainer" CdmEntityContainer="DBIfdleEntities">
+          <EntitySetMapping Name="Citacoes">
+            <EntityTypeMapping TypeName="DBIfdleModel.Citacao">
+              <MappingFragment StoreEntitySet="Citacao">
+                <ScalarProperty Name="FkDocenteCitacao" ColumnName="FkDocenteCitacao" />
+                <ScalarProperty Name="TextoCitacao" ColumnName="TextoCitacao" />
+                <ScalarProperty Name="IdCitacao" ColumnName="IdCitacao" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Disciplinas">
+            <EntityTypeMapping TypeName="DBIfdleModel.Disciplina">
+              <MappingFragment StoreEntitySet="Disciplina">
+                <ScalarProperty Name="DicaEmoji" ColumnName="DicaEmoji" />
+                <ScalarProperty Name="NomeDisciplina" ColumnName="NomeDisciplina" />
+                <ScalarProperty Name="IdDisciplina" ColumnName="IdDisciplina" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Docentes">
+            <EntityTypeMapping TypeName="DBIfdleModel.Docente">
+              <MappingFragment StoreEntitySet="Docente">
+                <ScalarProperty Name="FkDisciplina" ColumnName="FkDisciplina" />
+                <ScalarProperty Name="AnoIngresso" ColumnName="AnoIngresso" />
+                <ScalarProperty Name="Genero" ColumnName="Genero" />
+                <ScalarProperty Name="Curso" ColumnName="Curso" />
+                <ScalarProperty Name="Idade" ColumnName="Idade" />
+                <ScalarProperty Name="NomeDocente" ColumnName="NomeDocente" />
+                <ScalarProperty Name="IdDocente" ColumnName="IdDocente" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Eventos">
+            <EntityTypeMapping TypeName="DBIfdleModel.Evento">
+              <MappingFragment StoreEntitySet="Evento">
+                <ScalarProperty Name="DiaAtual" ColumnName="DiaAtual" />
+                <ScalarProperty Name="FkCitacao" ColumnName="FkCitacao" />
+                <ScalarProperty Name="FkDisciplina" ColumnName="FkDisciplina" />
+                <ScalarProperty Name="FkLocal" ColumnName="FkLocal" />
+                <ScalarProperty Name="FkDocente" ColumnName="FkDocente" />
+                <ScalarProperty Name="IdEvento" ColumnName="IdEvento" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Locais">
+            <EntityTypeMapping TypeName="DBIfdleModel.Local">
+              <MappingFragment StoreEntitySet="Local">
+                <ScalarProperty Name="ImagemLocal" ColumnName="ImagemLocal" />
+                <ScalarProperty Name="CursosFrequentantes" ColumnName="CursosFrequentantes" />
+                <ScalarProperty Name="TipoAmbiente" ColumnName="TipoAmbiente" />
+                <ScalarProperty Name="IdLocal" ColumnName="IdLocal" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

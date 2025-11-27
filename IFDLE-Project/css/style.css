@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Jura:wght@499&display=swap');
+
+#navbar{
+    margin: 2em auto 5em auto;    
+}
+.navbar{
+    display: flex;
+    text-align: center;
+}
+    .nav-logo{
+        height: 5em;
+        align-self: self-end;
+    }
+
+ .botao-jogos{
+    font-family: "Jura", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 499;
+    font-style: normal;
+    font-size: xx-large;
+}
+
+body{
+
+    background-color: var(--background);
+    color: var(--color-text-primary);
+    width: 100%;
+    height: 100%;
+    
+    background-image: url("../img/Fundo.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.logo-jogos{
+    height: 2.5em;
+}
+
+.link-ativo{
+    color: rgb(117, 13, 13);
+    font-weight: 500;
+   
+}
+.link-ativo:hover{
+    color: rgb(117, 13, 13);
+    font-weight: 500;
+   
+}
+
+.nav-aba:hover{
+    color: rgb(13, 117, 39);
+    font-size: large;
+    font-weight: 500;
+}
+
+.logo-footer{
+    height: 6em;
+    margin: 0 0 0 7em;
+}
+
+.ano-footer{
+    margin: 0 0 0 7.23em;
+}
+
+.menu{
+    width: 30%;
+    display: flex;
+    
+}
